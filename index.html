@@ -1,12 +1,118 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <script src="https://cdn.tailwindcss.com"></script> 
-    <title>Versewolf | Coming Soon</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Versewolf merch shop — coming soon. Sign up to be notified when we launch our hoodies, mugs, and stickers." />
+  <title>Versewolf | Coming Soon</title>
+  <!-- Primary SVG favicon and PNG fallback -->
+  <link rel="icon" type="image/svg+xml" href="vrslogow.svg">
+  <link rel="alternate icon" type="image/png" href="vrslogow.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root{
+        --bg: #f3f4f6; /* light gray background */
+        --surface: #ffffff; /* card & surface */
+        --text: #0f172a; /* dark text */
+        --muted: #6b7280; /* muted text */
+        --border: #e5e7eb; /* borders */
+        --accent: #4f46e5; /* accent */
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg: #0b1220; /* dark background */
+          --surface: #071024; /* slightly lighter surface */
+          --text: #e6eef8; /* light text */
+          --muted: #9ca3af;
+          --border: #1f2a37;
+          --accent: #7c3aed;
+        }
+      }
+      /* Ensure full-height layout when using body flex */
+      html,body{height:100%;}
+    </style>
   </head>
-  <body>
-    <img src="vrslogo.svg" alt="Versewolf Logo" class="">
-    <img src="vrsmug.svg" alt="Versewolf Mug Shot" class="">
-    <h1>Coming Soon</h1>
+  <body class="antialiased min-h-screen flex flex-col" style="background:var(--bg); color:var(--text);">
+    <a class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white px-3 py-2 rounded shadow" href="#main">Skip to content</a>
+
+  <header class="border-b" style="background:var(--surface); border-color:var(--border);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <a href="#" class="flex items-center gap-3" aria-label="Versewolf home">
+            <img src="vrslogow.svg" alt="Versewolf logo" class="h-8 w-8 object-contain" />
+            <span class="sr-only">Versewolf</span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
+            <a href="#" class="text-sm bg-stone-900 text-white px-3 py-2 rounded hover:bg-stone-800">Shop | Coming Soon</a>
+          </nav>
+
+          <div class="md:hidden">
+            <button id="menuButton" aria-expanded="false" aria-controls="mobileMenu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <span class="sr-only">Open main menu</span>
+              <svg id="menuOpenIcon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="menuCloseIcon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="md:hidden hidden border-t">
+        <div class="px-4 py-3 space-y-2">
+          <a href="#" class="block">Shop | Coming Soon</a>
+        </div>
+      </div>
+    </header>
+
+  <main id="main" class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="inline-block">
+            <h1 class="text-4xl sm:text-3xl font-extrabold leading-tight flex items-center gap-3">
+              <img src="vrslogow.svg" alt="Versewolf logo" class="h-13 w-13 flex-shrink-0 object-contain" />
+              <span>| Coming Soon</span>
+            </h1>
+            <a href="https://soundcloud.com/mysterious-content" target="_blank"><img src="sndcld.svg" alt="Soundcloud follow" class="h-12 mt-4 block mx-auto" /></a>
+          </div>
+        </div>
+        <div class="flex items-center justify-center md:justify-end" aria-hidden="false">
+          <img src="vrsmug.svg" alt="Versewolf mugshot" class="w-48 sm:w-64 md:w-72 lg:w-80" loading="lazy" />
+        </div>
+      </section>
+
+      
+    </main>
+
+    <footer class="border-t mt-auto" style="background:var(--surface); border-color:var(--border);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
+        <p class="text-sm text-gray-600">© <span id="year"></span> Versewolf — All rights reserved.</p>
+        <div class="flex items-center gap-4">
+
+          <a href="https://www.tiktok.com/@versewolf" class="text-sm text-gray-600 hover:underline">Tiktok</a>
+    </footer>
+
+    <script>
+      (function(){
+        const btn = document.getElementById('menuButton');
+        const menu = document.getElementById('mobileMenu');
+        const openIcon = document.getElementById('menuOpenIcon');
+        const closeIcon = document.getElementById('menuCloseIcon');
+        if(btn && menu){
+          btn.addEventListener('click', function(){
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+          });
+        }
+      })();
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
   </body>
 </html>
